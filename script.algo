@@ -1,0 +1,23 @@
+ALGORITHM sentence_info
+VAR
+    current_vowels: STRING := "aeiouAEIOU";
+    sentence: STRING := "Hello, world! This is a sample sentence.";
+    count: INTEGER := 0;
+    words: INTEGER;
+    vowels: INTEGER := 0;
+BEGIN
+
+    FOR i FROM 1 TO LENGTH(sentence) DO
+        IF sentence[i] != ' ' THEN
+            count := count + 1;
+        END_IF;
+        IF sentence[i] IN current_vowels THEN
+            vowels := vowels + 1;
+        
+        END_IF;
+    END_FOR;
+    words :=sentence.TRIM().SPLIT(' ').LENGTH;
+    Write("Total characters (excluding spaces): " + count);
+    Write("Total words: " + words);
+    Write("Total vowels: " + vowels);
+END
